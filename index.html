@@ -1,229 +1,230 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2685.4">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculateur scores IMPROVE</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --ok: #166534;
+      --risk: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 16px;
+    }
+
+    header { text-align: center; margin-bottom: 28px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 3vw, 2.4rem); }
+    .subtitle { margin: 0; color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h2 { margin: 0 0 14px; font-size: 1.25rem; }
+
+    label {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 9px 0;
+      border-bottom: 1px solid #eef0f3;
+      cursor: pointer;
+    }
+
+    label:last-child { border-bottom: 0; }
+    input[type="checkbox"] { margin-top: 5px; transform: scale(1.1); }
+    .points { margin-left: auto; color: var(--muted); white-space: nowrap; }
+
+    .result {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      font-weight: bold;
+    }
+
+    .result.ok { color: var(--ok); }
+    .result.risk { color: var(--risk); }
+
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 18px;
+      background: #111827;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button.secondary { background: #6b7280; }
+
+    .note {
+      margin-top: 24px;
+      padding: 14px 16px;
+      border-left: 4px solid #9ca3af;
+      background: #fff;
+      color: var(--muted);
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-<p class="p1">&lt;!doctype html&gt;</p>
-<p class="p1">&lt;html lang="fr"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Calculateur scores IMPROVE&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--bg: #f6f7f9;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--card: #ffffff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--text: #1f2937;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--muted: #6b7280;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--border: #d1d5db;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--ok: #166534;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>--risk: #991b1b;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: Arial, Helvetica, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--bg);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--text);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.5;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.container {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>max-width: 900px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 32px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>header { text-align: center; margin-bottom: 28px; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 3vw, 2.4rem); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.subtitle { margin: 0; color: var(--muted); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.grid {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: repeat(2, minmax(0, 1fr));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: var(--card);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.card h2 { margin: 0 0 14px; font-size: 1.25rem; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>label {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: flex-start;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 9px 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid #eef0f3;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>label:last-child { border-bottom: 0; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>input[type="checkbox"] { margin-top: 5px; transform: scale(1.1); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.points { margin-left: auto; color: var(--muted); white-space: nowrap; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.result {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #f3f4f6;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid var(--border);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.result.ok { color: var(--ok); }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>.result.risk { color: var(--risk); }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.actions {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>gap: 12px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-wrap: wrap;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>button {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 11px 18px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #111827;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>button.secondary { background: #6b7280; }</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.note {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 14px 16px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-left: 4px solid #9ca3af;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #fff;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: var(--muted);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 8px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 800px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>.grid { grid-template-columns: 1fr; }</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;main class="container"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;header&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;h1&gt;Calculateur des scores IMPROVE&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;p class="subtitle"&gt;Cochez les facteurs présents pour calculer automatiquement les scores.&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/header&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;section class="grid"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;article class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Score IMPROVE thromboembolique&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;form id="vteForm"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="3"&gt; Antécédents de MTEV &lt;span class="points"&gt;3 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="2"&gt; Thrombophilie connue &lt;span class="points"&gt;2 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="2"&gt; Cancer actif &lt;span class="points"&gt;2 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="2"&gt; Paralysie des membres inférieurs &lt;span class="points"&gt;2 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="1"&gt; Immobilisation ≥ 7 jours &lt;span class="points"&gt;1 pt&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="1"&gt; Séjour en soins intensifs &lt;span class="points"&gt;1 pt&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="1"&gt; Âge &amp;gt; 60 ans &lt;span class="points"&gt;1 pt&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/form&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="vteResult" class="result ok"&gt;Score : 0 — risque thromboembolique non élevé — risque à 3 mois : 0,4%&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/article&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;article class="card"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Score IMPROVE Bleeding&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;form id="bleedingForm"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="1"&gt; Insuffisance rénale modérée (DFG 30–59) &lt;span class="points"&gt;1 pt&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="1"&gt; Sexe masculin &lt;span class="points"&gt;1 pt&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="1.5"&gt; Âge 40–84 ans &lt;span class="points"&gt;1,5 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="2"&gt; Cancer actif &lt;span class="points"&gt;2 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="2"&gt; Affection rhumatologique &lt;span class="points"&gt;2 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="2"&gt; Cathéter veineux central &lt;span class="points"&gt;2 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="2.5"&gt; Soins intensifs &lt;span class="points"&gt;2,5 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="2.5"&gt; Insuffisance rénale sévère (DFG &amp;lt;30) &lt;span class="points"&gt;2,5 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="2.5"&gt; Insuffisance hépatique (INR &amp;gt;1,5) &lt;span class="points"&gt;2,5 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="3.5"&gt; Âge ≥ 85 ans &lt;span class="points"&gt;3,5 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="4"&gt; Plaquettes &amp;lt; 50 G/L &lt;span class="points"&gt;4 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="4"&gt; Hémorragie récente &lt;span class="points"&gt;4 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">          </span>&lt;label&gt;&lt;input type="checkbox" value="4.5"&gt; Ulcère gastroduodénal actif &lt;span class="points"&gt;4,5 pts&lt;/span&gt;&lt;/label&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;/form&gt;</p>
-<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="bleedingResult" class="result ok"&gt;Score : 0 — risque hémorragique non élevé&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;/article&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/section&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="actions"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button type="button" onclick="window.print()"&gt;Imprimer / PDF&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;button type="button" class="secondary" onclick="resetScores()"&gt;Réinitialiser&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p class="note"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>Score thromboembolique élevé ≥ 2 — Score hémorragique élevé ≥ 7</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/main&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;script&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>function calculateScore(formId) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const checked = document.querySelectorAll(`#${formId} input:checked`);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>let total = 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>checked.forEach(input =&gt; total += Number(input.value));</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return total;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function formatScore(score) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return score.toString().replace('.', ',');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function getVteRisk(score) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (score === 0) return '0,4%';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (score === 1) return '0,6%';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (score === 2) return '1,0%';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (score === 3) return '1,7%';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (score === 4) return '2,9%';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>if (score &gt;= 5 &amp;&amp; score &lt;= 10) return '7,2%';</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return '&gt; 7,2%';</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function updateScores() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const vte = calculateScore('vteForm');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const bleed = calculateScore('bleedingForm');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const vteEl = document.getElementById('vteResult');</p>
-<p class="p1"><span class="Apple-converted-space">      </span>const bleedEl = document.getElementById('bleedingResult');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>const vteRisk = getVteRisk(vte);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>vteEl.textContent = `Score : ${formatScore(vte)} — ${vte &gt;= 2 ? 'risque thromboembolique élevé' : 'risque thromboembolique non élevé'} — risque à 3 mois : ${vteRisk}`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>vteEl.className = 'result ' + (vte &gt;= 2 ? 'risk' : 'ok');</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">      </span>bleedEl.textContent = `Score : ${formatScore(bleed)} — ${bleed &gt;= 7 ? 'risque hémorragique élevé' : 'risque hémorragique non élevé'}`;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>bleedEl.className = 'result ' + (bleed &gt;= 7 ? 'risk' : 'ok');</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>function resetScores() {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.querySelectorAll('input').forEach(i =&gt; i.checked = false);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>updateScores();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.querySelectorAll('input').forEach(i =&gt; i.addEventListener('change', updateScores));</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+  <main class="container">
+    <header>
+      <h1>Calculateur des scores IMPROVE</h1>
+      <p class="subtitle">Cochez les facteurs présents pour calculer automatiquement les scores.</p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Score IMPROVE thromboembolique</h2>
+        <form id="vteForm">
+          <label><input type="checkbox" value="3"> Antécédents de MTEV <span class="points">3 pts</span></label>
+          <label><input type="checkbox" value="2"> Thrombophilie connue <span class="points">2 pts</span></label>
+          <label><input type="checkbox" value="2"> Cancer actif <span class="points">2 pts</span></label>
+          <label><input type="checkbox" value="2"> Paralysie des membres inférieurs <span class="points">2 pts</span></label>
+          <label><input type="checkbox" value="1"> Immobilisation ≥ 7 jours <span class="points">1 pt</span></label>
+          <label><input type="checkbox" value="1"> Séjour en soins intensifs <span class="points">1 pt</span></label>
+          <label><input type="checkbox" value="1"> Âge &gt; 60 ans <span class="points">1 pt</span></label>
+        </form>
+        <div id="vteResult" class="result ok">Score : 0 — risque thromboembolique non élevé — risque à 3 mois : 0,4%</div>
+      </article>
+
+      <article class="card">
+        <h2>Score IMPROVE Bleeding</h2>
+        <form id="bleedingForm">
+          <label><input type="checkbox" value="1"> Insuffisance rénale modérée (DFG 30–59) <span class="points">1 pt</span></label>
+          <label><input type="checkbox" value="1"> Sexe masculin <span class="points">1 pt</span></label>
+          <label><input type="checkbox" value="1.5"> Âge 40–84 ans <span class="points">1,5 pts</span></label>
+          <label><input type="checkbox" value="2"> Cancer actif <span class="points">2 pts</span></label>
+          <label><input type="checkbox" value="2"> Affection rhumatologique <span class="points">2 pts</span></label>
+          <label><input type="checkbox" value="2"> Cathéter veineux central <span class="points">2 pts</span></label>
+          <label><input type="checkbox" value="2.5"> Soins intensifs <span class="points">2,5 pts</span></label>
+          <label><input type="checkbox" value="2.5"> Insuffisance rénale sévère (DFG &lt;30) <span class="points">2,5 pts</span></label>
+          <label><input type="checkbox" value="2.5"> Insuffisance hépatique (INR &gt;1,5) <span class="points">2,5 pts</span></label>
+          <label><input type="checkbox" value="3.5"> Âge ≥ 85 ans <span class="points">3,5 pts</span></label>
+          <label><input type="checkbox" value="4"> Plaquettes &lt; 50 G/L <span class="points">4 pts</span></label>
+          <label><input type="checkbox" value="4"> Hémorragie récente <span class="points">4 pts</span></label>
+          <label><input type="checkbox" value="4.5"> Ulcère gastroduodénal actif <span class="points">4,5 pts</span></label>
+        </form>
+        <div id="bleedingResult" class="result ok">Score : 0 — risque hémorragique non élevé</div>
+      </article>
+    </section>
+
+    <div id="recommendationResult" class="result ok">
+      Recommandation : pas d’indication systématique à une thromboprophylaxie
+    </div>
+
+    <div class="actions">
+      <button type="button" onclick="window.print()">Imprimer / PDF</button>
+      <button type="button" class="secondary" onclick="resetScores()">Réinitialiser</button>
+    </div>
+
+    <p class="note">
+      Score thromboembolique élevé ≥ 2 — Score hémorragique élevé ≥ 7
+    </p>
+  </main>
+
+  <script>
+    function calculateScore(formId) {
+      const checked = document.querySelectorAll(`#${formId} input:checked`);
+      let total = 0;
+      checked.forEach(input => total += Number(input.value));
+      return total;
+    }
+
+    function formatScore(score) {
+      return score.toString().replace('.', ',');
+    }
+
+    function getVteRisk(score) {
+      if (score === 0) return '0,4%';
+      if (score === 1) return '0,6%';
+      if (score === 2) return '1,0%';
+      if (score === 3) return '1,7%';
+      if (score === 4) return '2,9%';
+      if (score >= 5 && score <= 10) return '7,2%';
+      return '> 7,2%';
+    }
+
+    function updateScores() {
+      const vte = calculateScore('vteForm');
+      const bleed = calculateScore('bleedingForm');
+
+      const vteEl = document.getElementById('vteResult');
+      const bleedEl = document.getElementById('bleedingResult');
+      const recommendationEl = document.getElementById('recommendationResult');
+
+      const vteRisk = getVteRisk(vte);
+
+      vteEl.textContent = `Score : ${formatScore(vte)} — ${vte >= 2 ? 'risque thromboembolique élevé' : 'risque thromboembolique non élevé'} — risque à 3 mois : ${vteRisk}`;
+      vteEl.className = 'result ' + (vte >= 2 ? 'risk' : 'ok');
+
+      bleedEl.textContent = `Score : ${formatScore(bleed)} — ${bleed >= 7 ? 'risque hémorragique élevé' : 'risque hémorragique non élevé'}`;
+      bleedEl.className = 'result ' + (bleed >= 7 ? 'risk' : 'ok');
+
+      if (bleed >= 7) {
+        recommendationEl.textContent = 'Recommandation : score hémorragique ≥ 7 — ne pas introduire de thromboprophylaxie';
+        recommendationEl.className = 'result risk';
+      } else if (vte >= 2) {
+        recommendationEl.textContent = 'Recommandation : score de thrombose ≥ 2 — indication à une thromboprophylaxie';
+        recommendationEl.className = 'result ok';
+      } else {
+        recommendationEl.textContent = 'Recommandation : pas d’indication systématique à une thromboprophylaxie';
+        recommendationEl.className = 'result ok';
+      }
+    }
+
+    function resetScores() {
+      document.querySelectorAll('input').forEach(i => i.checked = false);
+      updateScores();
+    }
+
+    document.querySelectorAll('input').forEach(i => i.addEventListener('change', updateScores));
+    updateScores();
+  </script>
 </body>
 </html>
