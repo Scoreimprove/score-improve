@@ -37,7 +37,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 24px;
     }
 
@@ -105,12 +105,9 @@
       border-radius: 8px;
       font-size: 0.95rem;
     }
-
-    @media (max-width: 800px) {
-      .grid { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
+
 <body>
   <main class="container">
     <header>
@@ -120,21 +117,8 @@
 
     <section class="grid">
       <article class="card">
-        <h2>Score IMPROVE thromboembolique</h2>
-        <form id="vteForm">
-          <label><input type="checkbox" value="3"> Antécédents de MTEV <span class="points">3 pts</span></label>
-          <label><input type="checkbox" value="2"> Thrombophilie connue <span class="points">2 pts</span></label>
-          <label><input type="checkbox" value="2"> Cancer actif <span class="points">2 pts</span></label>
-          <label><input type="checkbox" value="2"> Paralysie des membres inférieurs <span class="points">2 pts</span></label>
-          <label><input type="checkbox" value="1"> Immobilisation ≥ 7 jours <span class="points">1 pt</span></label>
-          <label><input type="checkbox" value="1"> Séjour en soins intensifs <span class="points">1 pt</span></label>
-          <label><input type="checkbox" value="1"> Âge &gt; 60 ans <span class="points">1 pt</span></label>
-        </form>
-        <div id="vteResult" class="result ok">Score : 0 — risque thromboembolique non élevé — risque à 3 mois : 0,4%</div>
-      </article>
-
-      <article class="card">
         <h2>Score IMPROVE Bleeding</h2>
+
         <form id="bleedingForm">
           <label><input type="checkbox" value="1"> Insuffisance rénale modérée (DFG 30–59) <span class="points">1 pt</span></label>
           <label><input type="checkbox" value="1"> Sexe masculin <span class="points">1 pt</span></label>
@@ -150,13 +134,37 @@
           <label><input type="checkbox" value="4"> Hémorragie récente <span class="points">4 pts</span></label>
           <label><input type="checkbox" value="4.5"> Ulcère gastroduodénal actif <span class="points">4,5 pts</span></label>
         </form>
-        <div id="bleedingResult" class="result ok">Score : 0 — risque hémorragique non élevé</div>
+
+        <div id="bleedingResult" class="result ok">
+          Score : 0 — risque hémorragique non élevé
+        </div>
+
+        <div id="bleedingRecommendation" class="result ok">
+          Recommandation : pas de contre-indication hémorragique selon le score IMPROVE Bleeding
+        </div>
+      </article>
+            <article class="card">
+        <h2>Score IMPROVE thromboembolique</h2>
+
+        <form id="vteForm">
+          <label><input type="checkbox" value="3"> Antécédents de MTEV <span class="points">3 pts</span></label>
+          <label><input type="checkbox" value="2"> Thrombophilie connue <span class="points">2 pts</span></label>
+          <label><input type="checkbox" value="2"> Cancer actif <span class="points">2 pts</span></label>
+          <label><input type="checkbox" value="2"> Paralysie des membres inférieurs <span class="points">2 pts</span></label>
+          <label><input type="checkbox" value="1"> Immobilisation ≥ 7 jours <span class="points">1 pt</span></label>
+          <label><input type="checkbox" value="1"> Séjour en soins intensifs <span class="points">1 pt</span></label>
+          <label><input type="checkbox" value="1"> Âge &gt; 60 ans <span class="points">1 pt</span></label>
+        </form>
+
+        <div id="vteResult" class="result ok">
+          Score : 0 — risque thromboembolique non élevé — risque à 3 mois : 0,4%
+        </div>
+
+        <div id="vteRecommendation" class="result ok">
+          Recommandation : pas d’indication systématique à une thromboprophylaxie
+        </div>
       </article>
     </section>
-
-    <div id="recommendationResult" class="result ok">
-      Recommandation : pas d’indication systématique à une thromboprophylaxie
-    </div>
 
     <div class="actions">
       <button type="button" onclick="window.print()">Imprimer / PDF</button>
@@ -164,7 +172,7 @@
     </div>
 
     <p class="note">
-      Score thromboembolique élevé ≥ 2 — Score hémorragique élevé ≥ 7
+      Score hémorragique élevé ≥ 7 — Score thromboembolique élevé ≥ 2
     </p>
   </main>
 
@@ -191,30 +199,40 @@
     }
 
     function updateScores() {
-      const vte = calculateScore('vteForm');
       const bleed = calculateScore('bleedingForm');
+      const vte = calculateScore('vteForm');
 
-      const vteEl = document.getElementById('vteResult');
-      const bleedEl = document.getElementById('bleedingResult');
-      const recommendationEl = document.getElementById('recommendationResult');
+      const bleedingResult = document.getElementById('bleedingResult');
+      const bleedingRecommendation = document.getElementById('bleedingRecommendation');
+
+      const vteResult = document.getElementById('vteResult');
+      const vteRecommendation = document.getElementById('vteRecommendation');
 
       const vteRisk = getVteRisk(vte);
 
-      vteEl.textContent = `Score : ${formatScore(vte)} — ${vte >= 2 ? 'risque thromboembolique élevé' : 'risque thromboembolique non élevé'} — risque à 3 mois : ${vteRisk}`;
-      vteEl.className = 'result ' + (vte >= 2 ? 'risk' : 'ok');
-
-      bleedEl.textContent = `Score : ${formatScore(bleed)} — ${bleed >= 7 ? 'risque hémorragique élevé' : 'risque hémorragique non élevé'}`;
-      bleedEl.className = 'result ' + (bleed >= 7 ? 'risk' : 'ok');
+      bleedingResult.textContent = `Score : ${formatScore(bleed)} — ${bleed >= 7 ? 'risque hémorragique élevé' : 'risque hémorragique non élevé'}`;
+      bleedingResult.className = 'result ' + (bleed >= 7 ? 'risk' : 'ok');
 
       if (bleed >= 7) {
-        recommendationEl.textContent = 'Recommandation : score hémorragique ≥ 7 — ne pas introduire de thromboprophylaxie';
-        recommendationEl.className = 'result risk';
-      } else if (vte >= 2) {
-        recommendationEl.textContent = 'Recommandation : score de thrombose ≥ 2 — indication à une thromboprophylaxie';
-        recommendationEl.className = 'result ok';
+        bleedingRecommendation.textContent = 'Recommandation : score hémorragique ≥ 7 — ne pas introduire de thromboprophylaxie';
+        bleedingRecommendation.className = 'result risk';
       } else {
-        recommendationEl.textContent = 'Recommandation : pas d’indication systématique à une thromboprophylaxie';
-        recommendationEl.className = 'result ok';
+        bleedingRecommendation.textContent = 'Recommandation : pas de contre-indication hémorragique selon le score IMPROVE Bleeding';
+        bleedingRecommendation.className = 'result ok';
+      }
+
+      vteResult.textContent = `Score : ${formatScore(vte)} — ${vte >= 2 ? 'risque thromboembolique élevé' : 'risque thromboembolique non élevé'} — risque à 3 mois : ${vteRisk}`;
+      vteResult.className = 'result ' + (vte >= 2 ? 'risk' : 'ok');
+
+      if (bleed >= 7) {
+        vteRecommendation.textContent = 'Recommandation : ne pas introduire de thromboprophylaxie car le score hémorragique est ≥ 7';
+        vteRecommendation.className = 'result risk';
+      } else if (vte >= 2) {
+        vteRecommendation.textContent = 'Recommandation : score de thrombose ≥ 2 — indication à une thromboprophylaxie';
+        vteRecommendation.className = 'result ok';
+      } else {
+        vteRecommendation.textContent = 'Recommandation : pas d’indication systématique à une thromboprophylaxie';
+        vteRecommendation.className = 'result ok';
       }
     }
 
