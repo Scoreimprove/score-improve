@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Calculateur scores IMPROVE</title>
+
   <style>
     :root {
       --bg: #f6f7f9;
@@ -26,116 +27,114 @@
     }
 
     .container {
-      max-width: 900px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 32px 16px;
     }
 
-    header { text-align: center; margin-bottom: 28px; }
-    h1 { margin: 0 0 8px; font-size: clamp(1.8rem, 3vw, 2.4rem); }
-    .subtitle { margin: 0; color: var(--muted); }
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+    }
 
     .grid {
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
       gap: 24px;
     }
 
     .card {
+      width: 100%;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 24px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
     }
 
-    .card h2 { margin: 0 0 14px; font-size: 1.25rem; }
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+    }
+    <!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Calculateur scores IMPROVE</title>
 
-    label {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 9px 0;
-      border-bottom: 1px solid #eef0f3;
-      cursor: pointer;
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --ok: #166534;
+      --risk: #991b1b;
     }
 
-    label:last-child { border-bottom: 0; }
-    input[type="checkbox"] { margin-top: 5px; transform: scale(1.1); }
-    .points { margin-left: auto; color: var(--muted); white-space: nowrap; }
+    * { box-sizing: border-box; }
 
-    .result {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: #f3f4f6;
-      border: 1px solid var(--border);
-      font-weight: bold;
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
     }
 
-    .result.ok { color: var(--ok); }
-    .result.risk { color: var(--risk); }
-
-    .actions {
-      margin-top: 24px;
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 16px;
     }
 
-    button {
-      border: 0;
-      border-radius: 999px;
-      padding: 11px 18px;
-      background: #111827;
-      color: white;
-      font-weight: bold;
-      cursor: pointer;
+    header {
+      text-align: center;
+      margin-bottom: 28px;
     }
 
-    button.secondary { background: #6b7280; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+    }
 
-    .note {
-      margin-top: 24px;
-      padding: 14px 16px;
-      border-left: 4px solid #9ca3af;
-      background: #fff;
+    .subtitle {
+      margin: 0;
       color: var(--muted);
-      border-radius: 8px;
-      font-size: 0.95rem;
     }
-  </style>
-</head>
 
-<body>
-  <main class="container">
-    <header>
-      <h1>Calculateur des scores IMPROVE</h1>
-      <p class="subtitle">Cochez les facteurs présents pour calculer automatiquement les scores.</p>
-    </header>
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
 
-    <section class="grid">
-      <article class="card">
-        <h2>Score IMPROVE Bleeding</h2>
+    .card {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
 
-        <form id="bleedingForm">
-          <label><input type="checkbox" value="1"> Insuffisance rénale modérée (DFG 30–59) <span class="points">1 pt</span></label>
-          <label><input type="checkbox" value="1"> Sexe masculin <span class="points">1 pt</span></label>
-          <label><input type="checkbox" value="1.5"> Âge 40–84 ans <span class="points">1,5 pts</span></label>
-          <label><input type="checkbox" value="2"> Cancer actif <span class="points">2 pts</span></label>
-          <label><input type="checkbox" value="2"> Affection rhumatologique <span class="points">2 pts</span></label>
-          <label><input type="checkbox" value="2"> Cathéter veineux central <span class="points">2 pts</span></label>
-          <label><input type="checkbox" value="2.5"> Soins intensifs <span class="points">2,5 pts</span></label>
-          <label><input type="checkbox" value="2.5"> Insuffisance rénale sévère (DFG &lt;30) <span class="points">2,5 pts</span></label>
-          <label><input type="checkbox" value="2.5"> Insuffisance hépatique (INR &gt;1,5) <span class="points">2,5 pts</span></label>
-          <label><input type="checkbox" value="3.5"> Âge ≥ 85 ans <span class="points">3,5 pts</span></label>
-          <label><input type="checkbox" value="4"> Plaquettes &lt; 50 G/L <span class="points">4 pts</span></label>
-          <label><input type="checkbox" value="4"> Hémorragie récente <span class="points">4 pts</span></label>
-          <label><input type="checkbox" value="4.5"> Ulcère gastroduodénal actif <span class="points">4,5 pts</span></label>
-        </form>
-
-        <div id="bleedingResult" class="result ok">
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+    }
+            <div id="bleedingResult" class="result ok">
           Score : 0 — risque hémorragique non élevé
         </div>
 
@@ -143,7 +142,8 @@
           Recommandation : pas de contre-indication hémorragique selon le score IMPROVE Bleeding
         </div>
       </article>
-            <article class="card">
+
+      <article class="card">
         <h2>Score IMPROVE thromboembolique</h2>
 
         <form id="vteForm">
@@ -197,8 +197,7 @@
       if (score >= 5 && score <= 10) return '7,2%';
       return '> 7,2%';
     }
-
-    function updateScores() {
+          function updateScores() {
       const bleed = calculateScore('bleedingForm');
       const vte = calculateScore('vteForm');
 
@@ -210,38 +209,55 @@
 
       const vteRisk = getVteRisk(vte);
 
-      bleedingResult.textContent = `Score : ${formatScore(bleed)} — ${bleed >= 7 ? 'risque hémorragique élevé' : 'risque hémorragique non élevé'}`;
+      bleedingResult.textContent =
+        `Score : ${formatScore(bleed)} — ${bleed >= 7 ? 'risque hémorragique élevé' : 'risque hémorragique non élevé'}`;
+
       bleedingResult.className = 'result ' + (bleed >= 7 ? 'risk' : 'ok');
 
       if (bleed >= 7) {
-        bleedingRecommendation.textContent = 'Recommandation : score hémorragique ≥ 7 — ne pas introduire de thromboprophylaxie';
+        bleedingRecommendation.textContent =
+          'Recommandation : score hémorragique ≥ 7 — ne pas introduire de thromboprophylaxie';
+
         bleedingRecommendation.className = 'result risk';
       } else {
-        bleedingRecommendation.textContent = 'Recommandation : pas de contre-indication hémorragique selon le score IMPROVE Bleeding';
+        bleedingRecommendation.textContent =
+          'Recommandation : pas de contre-indication hémorragique selon le score IMPROVE Bleeding';
+
         bleedingRecommendation.className = 'result ok';
       }
 
-      vteResult.textContent = `Score : ${formatScore(vte)} — ${vte >= 2 ? 'risque thromboembolique élevé' : 'risque thromboembolique non élevé'} — risque à 3 mois : ${vteRisk}`;
+      vteResult.textContent =
+        `Score : ${formatScore(vte)} — ${vte >= 2 ? 'risque thromboembolique élevé' : 'risque thromboembolique non élevé'} — risque à 3 mois : ${vteRisk}`;
+
       vteResult.className = 'result ' + (vte >= 2 ? 'risk' : 'ok');
 
       if (bleed >= 7) {
-        vteRecommendation.textContent = 'Recommandation : ne pas introduire de thromboprophylaxie car le score hémorragique est ≥ 7';
+        vteRecommendation.textContent =
+          'Recommandation : ne pas introduire de thromboprophylaxie car le score hémorragique est ≥ 7';
+
         vteRecommendation.className = 'result risk';
       } else if (vte >= 2) {
-        vteRecommendation.textContent = 'Recommandation : score de thrombose ≥ 2 — indication à une thromboprophylaxie';
+        vteRecommendation.textContent =
+          'Recommandation : score de thrombose ≥ 2 — indication à une thromboprophylaxie';
+
         vteRecommendation.className = 'result ok';
       } else {
-        vteRecommendation.textContent = 'Recommandation : pas d’indication systématique à une thromboprophylaxie';
+        vteRecommendation.textContent =
+          'Recommandation : pas d’indication systématique à une thromboprophylaxie';
+
         vteRecommendation.className = 'result ok';
       }
     }
 
     function resetScores() {
-      document.querySelectorAll('input').forEach(i => i.checked = false);
+      document.querySelectorAll('input').forEach(input => input.checked = false);
       updateScores();
     }
 
-    document.querySelectorAll('input').forEach(i => i.addEventListener('change', updateScores));
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('change', updateScores);
+    });
+
     updateScores();
   </script>
 </body>
